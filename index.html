@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>etiquetas_SG | Catálogo Visual CSS</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --text: #292524;
+      --muted: #78716c;
+      --border: #e7e5e4;
+      --accent: #c2410c;
+      --soft: #ffedd5;
+    }
+
+    body.dark {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #fb923c;
+      --soft: #431407;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn-theme {
+      background: var(--soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    nav button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 32px 60px;
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .bar h2 {
+      font-size: 20px;
+    }
+
+    .bar span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview {
+      height: 155px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 12px;
+    }
+
+    .box {
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      max-width: 90%;
+      transition: 0.35s;
+    }
+
+    .mini {
+      display: flex;
+      gap: 6px;
+      width: 80%;
+      height: 80%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini span {
+      background: #d97706;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .body h3 {
+      font-size: 15px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .body p {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .badge {
+      align-self: flex-start;
+      margin-top: 4px;
+      font-size: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-view {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    dialog {
+      margin: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      padding: 24px;
+      width: min(480px, 92vw);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-top button {
+      background: var(--soft);
+      color: var(--accent);
+      border: 0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    dialog .preview {
+      height: 230px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bounce { 50% { transform: translateY(-18px); } }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    @keyframes ping { 70% { transform: scale(1.45); opacity: 0; } }
+    @keyframes wiggle { 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
+    @keyframes zoom { 50% { transform: scale(1.25); } }
+    @keyframes slide { 50% { transform: translateY(-18px); } }
+    @keyframes fade { 50% { opacity: 0.15; } }
+    @keyframes flip { 50% { transform: rotateY(180deg); } }
+    @keyframes heartbeat { 50% { transform: scale(1.18); } }
+    @keyframes jello { 50% { transform: skew(10deg); } }
+    @keyframes tada { 50% { transform: rotate(10deg) scale(1.12); } }
+    @keyframes left { 50% { transform: translateX(-20px); } }
+    @keyframes right { 50% { transform: translateX(20px); } }
+    @keyframes up { 50% { transform: translateY(-20px); } }
+    @keyframes down { 50% { transform: translateY(20px); } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="logo">etiquetas<span>_SG</span></div>
+      <div class="subtitle">Guía visual de propiedades CSS y utilidades · 283 muestras</div>
+    </div>
+    <button class="btn-theme" id="themeBtn">Cambiar tema</button>
+  </header>
+
+  <nav id="nav"></nav>
+
+  <main>
+    <div class="bar">
+      <h2 id="catTitle">Todas las etiquetas</h2>
+      <span id="counter">283 ejemplos</span>
+    </div>
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <dialog id="modal">
+    <div class="modal-top">
+      <h3 id="mTitle">Detalle de etiqueta</h3>
+      <button id="mClose">Cerrar</button>
+    </div>
+    <small id="mGroup"></small>
+    <div class="preview" id="mPreview"></div>
+  </dialog>
+
+  <script>
+    const DATA = [
+      {"group":"Texto y tipografía","name":"color","cls":"text-blue-300"},
+      {"group":"Texto y tipografía","name":"background-color","cls":"bg-yellow-500"},
+      {"group":"Texto y tipografía","name":"text-shadow","cls":"text-shadow-lg"},
+      {"group":"Texto y tipografía","name":"border-color","cls":"border-pink-400"},
+      {"group":"Texto y tipografía","name":"text-align","cls":"text-right"},
+      {"group":"Texto y tipografía","name":"text-decoration","cls":"underline"},
+      {"group":"Texto y tipografía","name":"text-transform","cls":"uppercase"},
+      {"group":"Texto y tipografía","name":"box-shadow","cls":"shadow-lg"},
+      {"group":"Texto y tipografía","name":"opacity","cls":"opacity-75"},
+      {"group":"Texto y tipografía","name":"font-family","cls":"font-sans"},
+      {"group":"Texto y tipografía","name":"font-size","cls":"text-xs"},
+      {"group":"Texto y tipografía","name":"font-weight","cls":"font-semibold"},
+      {"group":"Texto y tipografía","name":"font-style","cls":"italic"},
+      {"group":"Texto y tipografía","name":"text-overflow","cls":"truncate"},
+      {"group":"Texto y tipografía","name":"text-decoration-color","cls":"underline-yellow"},
+      {"group":"Texto y tipografía","name":"text-decoration-style","cls":"underline-dotted"},
+      {"group":"Texto y tipografía","name":"text-decoration-thickness","cls":"underline-thick"},
+      {"group":"Texto y tipografía","name":"text-align-last","cls":"text-right-last"},
+      {"group":"Texto y tipografía","name":"text-justify","cls":"justify"},
+      {"group":"Texto y tipografía","name":"line-break","cls":"break-all"},
+      {"group":"Texto y tipografía","name":"word-break","cls":"break-all"},
+      {"group":"Texto y tipografía","name":"letter-spacing","cls":"tracking-wider"},
+      {"group":"Texto y tipografía","name":"word-spacing","cls":"tracking-wide"},
+      {"group":"Texto y tipografía","name":"line-height","cls":"leading-10"},
+      {"group":"Texto y tipografía","name":"vertical-align","cls":"align-baseline"},
+      {"group":"Texto y tipografía","name":"white-space","cls":"whitespace-nowrap"},
+      {"group":"Texto y tipografía","name":"break-word","cls":"break-words"},
+      {"group":"Texto y tipografía","name":"overflow-wrap","cls":"overflow-normal"},
+      {"group":"Texto y tipografía","name":"hyphens","cls":"hyphens-auto"},
+      {"group":"Transformaciones y transiciones","name":"transform","cls":"transform"},
+      {"group":"Transformaciones y transiciones","name":"transition","cls":"transition"},
+      {"group":"Transformaciones y transiciones","name":"transition-property","cls":"transition"},
+      {"group":"Transformaciones y transiciones","name":"transition-duration","cls":"duration-500"},
+      {"group":"Transformaciones y transiciones","name":"transition-timing-function","cls":"ease-in"},
+      {"group":"Transformaciones y transiciones","name":"transition-delay","cls":"delay-200"},
+      {"group":"Transformaciones y transiciones","name":"transform-origin","cls":"origin-center"},
+      {"group":"Transformaciones y transiciones","name":"scale","cls":"scale-150"},
+      {"group":"Transformaciones y transiciones","name":"rotate","cls":"rotate-90"},
+      {"group":"Transformaciones y transiciones","name":"skew","cls":"skew-x-6"},
+      {"group":"Transformaciones y transiciones","name":"translate","cls":"-translate-x-4"},
+      {"group":"Transformaciones y transiciones","name":"perspective","cls":"perspective-500"},
+      {"group":"Transformaciones y transiciones","name":"backface-visibility","cls":"backface-visible"},
+      {"group":"Transformaciones y transiciones","name":"will-change","cls":"will-change-transform"},
+      {"group":"Transformaciones y transiciones","name":"transform-style","cls":"transform"},
+      {"group":"Transformaciones y transiciones","name":"perspective-origin","cls":"origin-bottom"},
+      {"group":"Transformaciones y transiciones","name":"transform-box","cls":"box-border"},
+      {"group":"Transformaciones y transiciones","name":"transform-origin-x","cls":"origin-left"},
+      {"group":"Transformaciones y transiciones","name":"transform-origin-y","cls":"origin-top"},
+      {"group":"Transformaciones y transiciones","name":"transform-origin-z","cls":"origin-bottom"},
+      {"group":"Animaciones","name":"animation","cls":"animate-spin"},
+      {"group":"Animaciones","name":"animation-name","cls":"animate-ping"},
+      {"group":"Animaciones","name":"animation-duration","cls":"duration-300"},
+      {"group":"Animaciones","name":"animation-delay","cls":"delay-500"},
+      {"group":"Animaciones","name":"animation-iteration-count","cls":"animate-bounce"},
+      {"group":"Animaciones","name":"animation-direction","cls":"animate-bounce"},
+      {"group":"Animaciones","name":"animation-fill-mode","cls":"animate-ping"},
+      {"group":"Animaciones","name":"animation-play-state","cls":"animate-spin"},
+      {"group":"Animaciones","name":"animate-spin","cls":"animate-pulse"},
+      {"group":"Animaciones","name":"animate-bounce","cls":"animate-bounce-x"},
+      {"group":"Animaciones","name":"animate-ping","cls":"animate-ping-slow"},
+      {"group":"Animaciones","name":"animate-scale","cls":"animate-scale-y"},
+      {"group":"Animaciones","name":"animate-none","cls":"animate-none"},
+      {"group":"Animaciones","name":"animate-reverse","cls":"animate-reverse"},
+      {"group":"Animaciones","name":"animate-zoom","cls":"animate-zoom-in"},
+      {"group":"Animaciones","name":"animate-slide","cls":"animate-slide-up"},
+      {"group":"Animaciones","name":"animate-fade","cls":"animate-fade-in"},
+      {"group":"Animaciones","name":"animate-rotate","cls":"animate-rotate-45"},
+      {"group":"Animaciones","name":"animate-slide-fade","cls":"animate-slide-fade-up"},
+      {"group":"Animaciones","name":"animate-bounce-scale","cls":"animate-bounce-scale-down"},
+      {"group":"Animaciones","name":"animate-flip","cls":"animate-flip-x"},
+      {"group":"Animaciones","name":"animate-pulse","cls":"animate-pulse-slow"},
+      {"group":"Animaciones","name":"animate-wiggle","cls":"animate-wiggle-slow"},
+      {"group":"Animaciones","name":"animate-blink","cls":"animate-blink-slow"},
+      {"group":"Animaciones","name":"animate-slide-bounce","cls":"animate-slide-bounce-up"},
+      {"group":"Animaciones","name":"animate-heartbeat","cls":"animate-heartbeat-slow"},
+      {"group":"Animaciones","name":"animate-rubberband","cls":"animate-rubberband-slow"},
+      {"group":"Animaciones","name":"animate-head-shake","cls":"animate-head-shake-slow"},
+      {"group":"Animaciones","name":"animate-jello","cls":"animate-jello-slow"},
+      {"group":"Animaciones","name":"animate-tada","cls":"animate-tada-slow"},
+      {"group":"Animaciones","name":"animate-bounce-in-left","cls":"animate-bounce-in-left-slow"},
+      {"group":"Animaciones","name":"animate-bounce-in-right","cls":"animate-bounce-in-right-slow"},
+      {"group":"Animaciones","name":"animate-bounce-in-up","cls":"animate-bounce-in-up-slow"},
+      {"group":"Animaciones","name":"animate-bounce-in-down","cls":"animate-bounce-in-down-slow"},
+      {"group":"Animaciones","name":"animate-fade-in-left","cls":"animate-fade-in-left-slow"},
+      {"group":"Animaciones","name":"animate-fade-in-right","cls":"animate-fade-in-right-slow"},
+      {"group":"Animaciones","name":"animate-fade-in-up","cls":"animate-fade-in-up-slow"},
+      {"group":"Animaciones","name":"animate-fade-in-down","cls":"animate-fade-in-down-slow"},
+      {"group":"Animaciones","name":"animate-slide-in-left","cls":"animate-slide-in-left-slow"},
+      {"group":"Animaciones","name":"animate-slide-in-right","cls":"animate-slide-in-right-slow"},
+      {"group":"Animaciones","name":"animate-slide-in-up","cls":"animate-slide-in-up-slow"},
+      {"group":"Animaciones","name":"animate-slide-in-down","cls":"animate-slide-in-down-slow"},
+      {"group":"Animaciones","name":"animation-timing-function","cls":"animate-ease-out"},
+      {"group":"Bordes y efectos","name":"border-radius","cls":"rounded-lg"},
+      {"group":"Bordes y efectos","name":"border-width","cls":"border-4"},
+      {"group":"Bordes y efectos","name":"border-style","cls":"border-dashed"},
+      {"group":"Bordes y efectos","name":"border-collapse","cls":"border-collapse"},
+      {"group":"Bordes y efectos","name":"border-spacing","cls":"border-separate"},
+      {"group":"Bordes y efectos","name":"outline","cls":"outline-none"},
+      {"group":"Bordes y efectos","name":"overflow","cls":"overflow-hidden"},
+      {"group":"Bordes y efectos","name":"overflow-x","cls":"overflow-x-hidden"},
+      {"group":"Bordes y efectos","name":"overflow-y","cls":"overflow-y-hidden"},
+      {"group":"Bordes y efectos","name":"z-index","cls":"z-10"},
+      {"group":"Bordes y efectos","name":"pointer-events","cls":"pointer-events-none"},
+      {"group":"Bordes y efectos","name":"resize","cls":"resize-none"},
+      {"group":"Bordes y efectos","name":"cursor","cls":"cursor-pointer"},
+      {"group":"Bordes y efectos","name":"user-select","cls":"select-none"},
+      {"group":"Bordes y efectos","name":"filter","cls":"filter"},
+      {"group":"Bordes y efectos","name":"backdrop-filter","cls":"backdrop-filter"},
+      {"group":"Bordes y efectos","name":"mix-blend-mode","cls":"mix-blend-screen"},
+      {"group":"Bordes y efectos","name":"clip-path","cls":"clip-full"},
+      {"group":"Bordes y efectos","name":"isolation","cls":"isolation-isolate"},
+      {"group":"Bordes y efectos","name":"shape-outside","cls":"shape-outside"},
+      {"group":"Bordes y efectos","name":"border","cls":"border"},
+      {"group":"Bordes y efectos","name":"border-top","cls":"border-t-2"},
+      {"group":"Bordes y efectos","name":"border-right","cls":"border-r-4"},
+      {"group":"Bordes y efectos","name":"border-bottom","cls":"border-b"},
+      {"group":"Bordes y efectos","name":"border-left","cls":"border-l"},
+      {"group":"Bordes y efectos","name":"border-opacity","cls":"border-indigo-500/100"},
+      {"group":"Bordes y efectos","name":"divide-y","cls":"divide-y-reverse"},
+      {"group":"Bordes y efectos","name":"divide-x","cls":"divide-x-reverse"},
+      {"group":"Bordes y efectos","name":"divide-opacity","cls":"divide-opacity-75"},
+      {"group":"Bordes y efectos","name":"divide-style","cls":"divide-dashed"},
+      {"group":"Bordes y efectos","name":"divide-width","cls":"divide-x-2"},
+      {"group":"Bordes y efectos","name":"backdrop-filter-opacity","cls":"backdrop-opacity-50"},
+      {"group":"Bordes y efectos","name":"backdrop-blur","cls":"backdrop-blur-8"},
+      {"group":"Bordes y efectos","name":"backdrop-brightness","cls":"backdrop-brightness-75"},
+      {"group":"Bordes y efectos","name":"backdrop-contrast","cls":"backdrop-contrast-125"},
+      {"group":"Bordes y efectos","name":"backdrop-grayscale","cls":"backdrop-grayscale-50"},
+      {"group":"Bordes y efectos","name":"backdrop-hue-rotate","cls":"backdrop-hue-rotate-90"},
+      {"group":"Bordes y efectos","name":"backdrop-invert","cls":"backdrop-invert"},
+      {"group":"Bordes y efectos","name":"backdrop-opacity","cls":"backdrop-opacity-50"},
+      {"group":"Bordes y efectos","name":"backdrop-saturate","cls":"backdrop-saturate-150"},
+      {"group":"Bordes y efectos","name":"backdrop-sepia","cls":"backdrop-sepia-50"},
+      {"group":"Bordes y efectos","name":"mix-blend-overlay","cls":"mix-blend-darken"},
+      {"group":"Espaciado y tamaños","name":"margin","cls":"m-4"},
+      {"group":"Espaciado y tamaños","name":"margin-top","cls":"mt-8"},
+      {"group":"Espaciado y tamaños","name":"margin-right","cls":"mr-12"},
+      {"group":"Espaciado y tamaños","name":"margin-bottom","cls":"mb-16"},
+      {"group":"Espaciado y tamaños","name":"margin-left","cls":"ml-20"},
+      {"group":"Espaciado y tamaños","name":"padding","cls":"p-6"},
+      {"group":"Espaciado y tamaños","name":"padding-top","cls":"pt-10"},
+      {"group":"Espaciado y tamaños","name":"padding-right","cls":"pr-16"},
+      {"group":"Espaciado y tamaños","name":"padding-bottom","cls":"pb-20"},
+      {"group":"Espaciado y tamaños","name":"padding-left","cls":"pl-24"},
+      {"group":"Espaciado y tamaños","name":"width","cls":"w-1/2"},
+      {"group":"Espaciado y tamaños","name":"min-width","cls":"min-w-64"},
+      {"group":"Espaciado y tamaños","name":"max-width","cls":"max-w-3xl"},
+      {"group":"Espaciado y tamaños","name":"height","cls":"h-64"},
+      {"group":"Espaciado y tamaños","name":"min-height","cls":"min-h-screen"},
+      {"group":"Espaciado y tamaños","name":"max-height","cls":"max-h-96"},
+      {"group":"Flexbox","name":"flex","cls":"flex"},
+      {"group":"Flexbox","name":"flex-direction","cls":"flex-col"},
+      {"group":"Flexbox","name":"flex-wrap","cls":"flex-wrap"},
+      {"group":"Flexbox","name":"justify-content","cls":"justify-between"},
+      {"group":"Flexbox","name":"items-center","cls":"items-center"},
+      {"group":"Flexbox","name":"align-self","cls":"self-center"},
+      {"group":"Flexbox","name":"order","cls":"order-1"},
+      {"group":"Flexbox","name":"align-content","cls":"content-center"},
+      {"group":"Flexbox","name":"flex-shrink","cls":"flex-shrink-0"},
+      {"group":"Flexbox","name":"flex-grow","cls":"flex-grow"},
+      {"group":"Flexbox","name":"flex-basis","cls":"flex-basis-1/4"},
+      {"group":"Grid","name":"grid","cls":"grid"},
+      {"group":"Grid","name":"grid-cols-2","cls":"grid-cols-2"},
+      {"group":"Grid","name":"grid-rows-3","cls":"grid-rows-3"},
+      {"group":"Grid","name":"auto-cols","cls":"auto-cols-auto"},
+      {"group":"Grid","name":"auto-rows","cls":"auto-rows-auto"},
+      {"group":"Grid","name":"justify-self","cls":"justify-self-center"},
+      {"group":"Grid","name":"grid-cols","cls":"grid-cols-4"},
+      {"group":"Grid","name":"grid-rows","cls":"grid-rows-3"},
+      {"group":"Grid","name":"grid-auto-flow","cls":"grid-flow-col"},
+      {"group":"Grid","name":"grid-auto-cols","cls":"grid-cols-3-auto"},
+      {"group":"Grid","name":"grid-auto-rows","cls":"grid-rows-3-auto"},
+      {"group":"Grid","name":"gap","cls":"gap-4"},
+      {"group":"Grid","name":"justify-items","cls":"justify-items-center"},
+      {"group":"Grid","name":"align-items","cls":"items-start"},
+      {"group":"Grid","name":"grid-template-columns","cls":"grid-cols-3"},
+      {"group":"Grid","name":"grid-template-rows","cls":"grid-rows-3"},
+      {"group":"Grid","name":"grid-column-gap","cls":"gap-x-4"},
+      {"group":"Grid","name":"grid-row-gap","cls":"gap-y-4"},
+      {"group":"Grid","name":"grid-auto-columns","cls":"grid-cols-auto"},
+      {"group":"Grid","name":"place-content","cls":"place-content-center"},
+      {"group":"Grid","name":"place-items","cls":"place-items-center"},
+      {"group":"Grid","name":"place-self","cls":"place-self-center"},
+      {"group":"Posición y visibilidad","name":"visibility","cls":"visible"},
+      {"group":"Posición y visibilidad","name":"position","cls":"static"},
+      {"group":"Posición y visibilidad","name":"top","cls":"top-0"},
+      {"group":"Posición y visibilidad","name":"right","cls":"right-0"},
+      {"group":"Posición y visibilidad","name":"bottom","cls":"bottom-0"},
+      {"group":"Posición y visibilidad","name":"left","cls":"left-0"},
+      {"group":"Posición y visibilidad","name":"float","cls":"float-left"},
+      {"group":"Posición y visibilidad","name":"clear","cls":"clear-left"},
+      {"group":"Posición y visibilidad","name":"display","cls":"hidden"},
+      {"group":"Posición y visibilidad","name":"inset","cls":"inset-0"},
+      {"group":"Posición y visibilidad","name":"inset-x","cls":"inset-x-0"},
+      {"group":"Posición y visibilidad","name":"inset-y","cls":"inset-y-0"},
+      {"group":"Posición y visibilidad","name":"inset-x-auto","cls":"inset-x-auto"},
+      {"group":"Posición y visibilidad","name":"inset-y-auto","cls":"inset-y-auto"},
+      {"group":"Interacción y desplazamiento","name":"overscroll-behavior","cls":"overscroll-auto"},
+      {"group":"Interacción y desplazamiento","name":"overscroll-behavior-x","cls":"overscroll-x-auto"},
+      {"group":"Interacción y desplazamiento","name":"overscroll-behavior-y","cls":"overscroll-y-auto"},
+      {"group":"Interacción y desplazamiento","name":"scroll-behavior","cls":"scroll-behavior-auto"},
+      {"group":"Interacción y desplazamiento","name":"object-fit","cls":"object-contain"},
+      {"group":"Interacción y desplazamiento","name":"object-position","cls":"object-center"},
+      {"group":"Interacción y desplazamiento","name":"touch-action","cls":"touch-action-none"},
+      {"group":"Interacción y desplazamiento","name":"scroll-snap-type","cls":"snap-type-mandatory"},
+      {"group":"Interacción y desplazamiento","name":"scroll-snap-align","cls":"snap-align-start"},
+      {"group":"Interacción y desplazamiento","name":"scroll-padding","cls":"scroll-padding-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-margin","cls":"scroll-margin-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-margin-top","cls":"scroll-mt-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-margin-right","cls":"scroll-mr-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-margin-bottom","cls":"scroll-mb-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-margin-left","cls":"scroll-ml-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-padding-top","cls":"scroll-pt-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-padding-right","cls":"scroll-pr-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-padding-bottom","cls":"scroll-pb-4"},
+      {"group":"Interacción y desplazamiento","name":"scroll-padding-left","cls":"scroll-pl-4"},
+      {"group":"Texto y tipografía","name":"text-center","cls":"text-center","additional":true},
+      {"group":"Texto y tipografía","name":"text-left","cls":"text-left","additional":true},
+      {"group":"Texto y tipografía","name":"text-lg","cls":"text-lg","additional":true},
+      {"group":"Texto y tipografía","name":"text-2xl","cls":"text-2xl","additional":true},
+      {"group":"Texto y tipografía","name":"font-bold","cls":"font-bold","additional":true},
+      {"group":"Texto y tipografía","name":"font-light","cls":"font-light","additional":true},
+      {"group":"Texto y tipografía","name":"capitalize","cls":"capitalize","additional":true},
+      {"group":"Texto y tipografía","name":"lowercase","cls":"lowercase","additional":true},
+      {"group":"Texto y tipografía","name":"tracking-tight","cls":"tracking-tight","additional":true},
+      {"group":"Texto y tipografía","name":"leading-loose","cls":"leading-loose","additional":true},
+      {"group":"Texto y tipografía","name":"line-through","cls":"line-through","additional":true},
+      {"group":"Texto y tipografía","name":"decoration-wavy","cls":"decoration-wavy","additional":true},
+      {"group":"Colores y fondos","name":"bg-gradient-to-r","cls":"bg-gradient-to-r","additional":true},
+      {"group":"Colores y fondos","name":"from-purple-500","cls":"from-purple-500","additional":true},
+      {"group":"Colores y fondos","name":"to-pink-500","cls":"to-pink-500","additional":true},
+      {"group":"Colores y fondos","name":"bg-red-500","cls":"bg-red-500","additional":true},
+      {"group":"Colores y fondos","name":"bg-green-500","cls":"bg-green-500","additional":true},
+      {"group":"Colores y fondos","name":"bg-indigo-500","cls":"bg-indigo-500","additional":true},
+      {"group":"Colores y fondos","name":"text-red-500","cls":"text-red-500","additional":true},
+      {"group":"Colores y fondos","name":"text-green-600","cls":"text-green-600","additional":true},
+      {"group":"Colores y fondos","name":"bg-opacity-50","cls":"bg-opacity-50","additional":true},
+      {"group":"Colores y fondos","name":"bg-cover","cls":"bg-cover","additional":true},
+      {"group":"Bordes y efectos","name":"rounded-full","cls":"rounded-full","additional":true},
+      {"group":"Bordes y efectos","name":"rounded-none","cls":"rounded-none","additional":true},
+      {"group":"Bordes y efectos","name":"shadow-xl","cls":"shadow-xl","additional":true},
+      {"group":"Bordes y efectos","name":"shadow-inner","cls":"shadow-inner","additional":true},
+      {"group":"Bordes y efectos","name":"ring-4","cls":"ring-4","additional":true},
+      {"group":"Bordes y efectos","name":"ring-purple-400","cls":"ring-purple-400","additional":true},
+      {"group":"Bordes y efectos","name":"border-double","cls":"border-double","additional":true},
+      {"group":"Bordes y efectos","name":"border-dotted","cls":"border-dotted","additional":true},
+      {"group":"Bordes y efectos","name":"blur-sm","cls":"blur-sm","additional":true},
+      {"group":"Bordes y efectos","name":"grayscale","cls":"grayscale","additional":true},
+      {"group":"Espaciado y tamaños","name":"p-2","cls":"p-2","additional":true},
+      {"group":"Espaciado y tamaños","name":"p-4","cls":"p-4","additional":true},
+      {"group":"Espaciado y tamaños","name":"px-8","cls":"px-8","additional":true},
+      {"group":"Espaciado y tamaños","name":"py-6","cls":"py-6","additional":true},
+      {"group":"Espaciado y tamaños","name":"m-2","cls":"m-2","additional":true},
+      {"group":"Espaciado y tamaños","name":"mx-auto","cls":"mx-auto","additional":true},
+      {"group":"Espaciado y tamaños","name":"w-full","cls":"w-full","additional":true},
+      {"group":"Espaciado y tamaños","name":"w-1/3","cls":"w-1/3","additional":true},
+      {"group":"Espaciado y tamaños","name":"h-20","cls":"h-20","additional":true},
+      {"group":"Espaciado y tamaños","name":"size-16","cls":"size-16","additional":true},
+      {"group":"Flexbox","name":"justify-center","cls":"justify-center","additional":true},
+      {"group":"Flexbox","name":"justify-around","cls":"justify-around","additional":true},
+      {"group":"Flexbox","name":"items-end","cls":"items-end","additional":true},
+      {"group":"Flexbox","name":"flex-row-reverse","cls":"flex-row-reverse","additional":true},
+      {"group":"Flexbox","name":"gap-8","cls":"gap-8","additional":true},
+      {"group":"Grid","name":"grid-cols-1","cls":"grid-cols-1","additional":true},
+      {"group":"Grid","name":"grid-cols-3","cls":"grid-cols-3","additional":true},
+      {"group":"Grid","name":"col-span-2","cls":"col-span-2","additional":true},
+      {"group":"Grid","name":"grid-flow-row","cls":"grid-flow-row","additional":true},
+      {"group":"Grid","name":"place-items-start","cls":"place-items-start","additional":true},
+      {"group":"Posición y visibilidad","name":"relative","cls":"relative","additional":true},
+      {"group":"Posición y visibilidad","name":"absolute","cls":"absolute","additional":true},
+      {"group":"Posición y visibilidad","name":"sticky","cls":"sticky","additional":true},
+      {"group":"Posición y visibilidad","name":"fixed","cls":"fixed","additional":true},
+      {"group":"Posición y visibilidad","name":"invisible","cls":"invisible","additional":true},
+      {"group":"Transformaciones y transiciones","name":"hover:scale-110","cls":"hover:scale-110","additional":true},
+      {"group":"Transformaciones y transiciones","name":"hover:rotate-6","cls":"hover:rotate-6","additional":true},
+      {"group":"Transformaciones y transiciones","name":"transition-all","cls":"transition-all","additional":true},
+      {"group":"Transformaciones y transiciones","name":"duration-1000","cls":"duration-1000","additional":true},
+      {"group":"Transformaciones y transiciones","name":"ease-out","cls":"ease-out","additional":true},
+      {"group":"Interacción y desplazamiento","name":"cursor-not-allowed","cls":"cursor-not-allowed","additional":true},
+      {"group":"Interacción y desplazamiento","name":"select-text","cls":"select-text","additional":true},
+      {"group":"Interacción y desplazamiento","name":"overflow-auto","cls":"overflow-auto","additional":true},
+      {"group":"Interacción y desplazamiento","name":"scroll-smooth","cls":"scroll-smooth","additional":true},
+      {"group":"Interacción y desplazamiento","name":"snap-x","cls":"snap-x","additional":true}
+    ];
+
+    function renderPreview(d) {
+      const c = d.cls;
+      const n = d.name;
+      const box = (st, txt = 'Muestra SG') => `<div class="box" style="${st}">${txt}</div>`;
+
+      if (d.additional) {
+        if (c === 'bg-gradient-to-r' || c.startsWith('from-') || c.startsWith('to-')) return box('background:linear-gradient(90deg,#c2410c,#f59e0b);padding:20px', 'Degradado cálido');
+        if (c.startsWith('bg-')) {
+          const map = {'bg-red-500':'#dc2626','bg-green-500':'#15803d','bg-indigo-500':'#1d4ed8','bg-opacity-50':'#ea580c80','bg-cover':'#9a3412'};
+          return box(`background:${map[c] || '#9a3412'};padding:20px`, 'Bloque con fondo');
+        }
+        if (c.startsWith('text-')) {
+          const map = {'text-center':'text-align:center;width:100%','text-left':'text-align:left;width:100%','text-lg':'font-size:19px','text-2xl':'font-size:26px','text-red-500':'color:#dc2626;background:#fff','text-green-600':'color:#15803d;background:#fff'};
+          return box(map[c] || '', 'Texto de prueba');
+        }
+        if (c.startsWith('font-') || ['capitalize','lowercase','tracking-tight','leading-loose','line-through','decoration-wavy'].includes(c)) {
+          const map = {'font-bold':'font-weight:900','font-light':'font-weight:300','capitalize':'text-transform:capitalize','lowercase':'text-transform:lowercase','tracking-tight':'letter-spacing:-1.5px','leading-loose':'line-height:2.3','line-through':'text-decoration:line-through','decoration-wavy':'text-decoration:underline wavy #fde047'};
+          return box(map[c] || '', 'Estilo tipográfico');
+        }
+        if (c.startsWith('rounded-') || c.startsWith('shadow-') || c.startsWith('ring-') || c.startsWith('border-') || c === 'blur-sm' || c === 'grayscale') {
+          const map = {'rounded-full':'border-radius:999px','rounded-none':'border-radius:0','shadow-xl':'box-shadow:0 14px 22px #0004','shadow-inner':'box-shadow:inset 0 4px 12px #0006','ring-4':'outline:4px solid #f59e0b','ring-purple-400':'outline:5px solid #fb923c','border-double':'border:7px double #7c2d12','border-dotted':'border:4px dotted #7c2d12','blur-sm':'filter:blur(2px)','grayscale':'filter:grayscale(1)'};
+          return box(map[c] || '', 'Marco y acabado');
+        }
+        if (c.startsWith('p-') || c.startsWith('px-') || c.startsWith('py-') || c.startsWith('m-') || c.startsWith('mx-') || c.startsWith('w-') || c.startsWith('h-') || c.startsWith('size-')) {
+          const map = {'p-2':'padding:8px','p-4':'padding:16px','px-8':'padding-inline:30px','py-6':'padding-block:22px','m-2':'margin:8px','mx-auto':'margin-inline:auto','w-full':'width:92%','w-1/3':'width:34%','h-20':'height:76px','size-16':'width:64px;height:64px'};
+          return box(`${map[c] || ''};display:grid;place-items:center`, 'Dimensión');
+        }
+        if (['justify-center','justify-around','items-end','flex-row-reverse','gap-8','grid-cols-1','grid-cols-3','col-span-2','grid-flow-row','place-items-start'].includes(c)) {
+          let st = c.includes('grid') || c.includes('col-span') || c.includes('place-items') ? 'display:grid;grid-template-columns:repeat(3,1fr);' : 'display:flex;';
+          if (c === 'justify-around') st += 'justify-content:space-around;';
+          if (c === 'items-end') st += 'align-items:end;';
+          if (c === 'flex-row-reverse') st += 'flex-direction:row-reverse;';
+          if (c === 'gap-8') st += 'gap:26px;';
+          if (c === 'grid-cols-1') st += 'grid-template-columns:1fr;';
+          if (c === 'place-items-start') st += 'justify-items:start;';
+          return `<div class="mini" style="${st}"><span></span><span></span><span></span></div>`;
+        }
+        if (['relative','absolute','sticky','fixed','invisible'].includes(c)) {
+          return `<div style="position:relative;width:82%;height:92px;border:2px dashed #d97706;border-radius:10px"><div class="box" style="position:absolute;${c==='invisible'?'visibility:hidden;':''}top:10px;right:10px">${c}</div></div>`;
+        }
+        if (c.startsWith('hover:')) return box('cursor:pointer', 'Mueve el puntero');
+        if (c.startsWith('transition') || c.startsWith('duration') || c.startsWith('ease')) return box('animation:zoom 2s ease-in-out infinite alternate', 'Cambio suave');
+        if (c === 'cursor-not-allowed') return box('cursor:not-allowed', 'Acción bloqueada');
+        if (c === 'select-text') return box('user-select:text', 'Texto seleccionable');
+        if (c === 'overflow-auto') return `<div style="height:68px;overflow:auto;background:#fff;color:#292524;border-radius:8px;padding:8px;width:78%;font-size:12px">Desliza este contenedor para comprobar el desplazamiento automático vertical.</div>`;
+        if (c === 'scroll-smooth' || c === 'snap-x') return `<div style="display:flex;gap:10px;overflow:auto;scroll-snap-type:x mandatory;width:82%"><div class="box" style="flex:none;scroll-snap-align:start">A</div><div class="box" style="flex:none;scroll-snap-align:start">B</div><div class="box" style="flex:none;scroll-snap-align:start">C</div></div>`;
+      }
+
+      if (d.group === 'Animaciones') {
+        let a = 'bounce';
+        if (c.includes('spin')) a = 'spin';
+        else if (c.includes('ping')) a = 'ping';
+        else if (c.includes('pulse') || c.includes('blink')) a = 'pulse';
+        else if (c.includes('wiggle') || c.includes('shake')) a = 'wiggle';
+        else if (c.includes('zoom') || c.includes('scale') || c.includes('rubber')) a = 'zoom';
+        else if (c.includes('slide')) a = 'slide';
+        else if (c.includes('fade')) a = 'fade';
+        else if (c.includes('flip')) a = 'flip';
+        else if (c.includes('heartbeat')) a = 'heartbeat';
+        else if (c.includes('jello')) a = 'jello';
+        else if (c.includes('tada')) a = 'tada';
+        else if (c.includes('left')) a = 'left';
+        else if (c.includes('right')) a = 'right';
+        else if (c.includes('up')) a = 'up';
+        else if (c.includes('down')) a = 'down';
+        return c.includes('none') ? box('animation:none', 'Estático') : box(`animation:${a} 1.6s ease-in-out infinite alternate`, 'En movimiento');
+      }
+
+      if (d.group === 'Flexbox' || d.group === 'Grid') {
+        const extra = d.group === 'Grid'
+          ? `display:grid;grid-template-columns:repeat(${c.includes('cols-4')?'4':c.includes('cols-3')?'3':'2'},1fr);align-content:center;`
+          : `display:flex;${c.includes('col')?'flex-direction:column;':''}${c.includes('between')?'justify-content:space-between;':'justify-content:center;'}${c.includes('wrap')?'flex-wrap:wrap;':''}align-items:center;`;
+        return `<div class="mini" style="${extra}"><span></span><span></span><span></span><span></span></div>`;
+      }
+
+      const styles = {
+        'color': ['color:#1d4ed8;background:#fff', 'Color de letra'],
+        'background-color': ['background:#f59e0b;color:#292524', 'Fondo ámbar'],
+        'text-shadow': ['text-shadow:2px 3px 4px #0008', 'Sombra proyectada'],
+        'border-color': ['border:4px solid #7c2d12', 'Contorno oscuro'],
+        'text-align': ['width:86%;text-align:right', 'Alineación derecha'],
+        'text-decoration': ['text-decoration:underline', 'Línea inferior'],
+        'text-transform': ['text-transform:uppercase', 'mayúsculas activas'],
+        'box-shadow': ['box-shadow:0 12px 20px #7c2d1266', 'Elevación con sombra'],
+        'opacity': ['opacity:0.65', '65 % visible'],
+        'font-family': ['font-family:Georgia,serif', 'Tipografía clásica'],
+        'font-size': ['font-size:11px', 'Escala reducida'],
+        'font-weight': ['font-weight:700', 'Trazo grueso'],
+        'font-style': ['font-style:italic', 'Inclinación itálica'],
+        'text-overflow': ['white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:120px', 'Texto recortado con puntos suspensivos'],
+        'letter-spacing': ['letter-spacing:4px', 'ESPACIO'],
+        'word-spacing': ['word-spacing:10px', 'Palabras separadas'],
+        'line-height': ['line-height:2.2', 'Línea uno<br>Línea dos'],
+        'text-align-last': ['text-align-last:right;width:82%', 'Cierre a la derecha'],
+        'text-justify': ['text-align:justify;width:82%', 'Bloque de texto distribuido en todo el ancho'],
+        'vertical-align': ['vertical-align:baseline', 'Alineación base'],
+        'transform': ['transform:rotate(22deg)', 'Giro aplicado'],
+        'rotate': ['transform:rotate(22deg)', 'Rotado 22°'],
+        'scale': ['transform:scale(1.3)', 'Ampliado'],
+        'skew': ['transform:skewX(12deg)', 'Sesgado'],
+        'translate': ['transform:translateX(-20px)', 'Movido'],
+        'border-radius': ['border-radius:20px', 'Esquinas curvas'],
+        'border-width': ['border:5px solid #7c2d12', 'Borde grueso'],
+        'border': ['border:4px solid #7c2d12', 'Borde simple'],
+        'border-style': ['border:4px dashed #7c2d12', 'Borde punteado'],
+        'outline': ['outline:none', 'Sin línea externa'],
+        'cursor': ['cursor:pointer', 'Cursor activo'],
+        'user-select': ['user-select:none', 'Selección bloqueada'],
+        'pointer-events': ['pointer-events:none', 'Clic desactivado'],
+        'resize': ['resize:none', 'Fijo'],
+        'filter': ['filter:grayscale(1)', 'Blanco y negro'],
+        'clip-path': ['clip-path:polygon(0 0,100% 0,100% 72%,0 100%)', 'Corte diagonal'],
+        'width': ['width:50%', 'Mitad de ancho'],
+        'min-width': ['min-width:175px', 'Ancho mínimo'],
+        'max-width': ['max-width:145px', 'Ancho tope'],
+        'height': ['height:90px', 'Alto fijo'],
+        'min-height': ['min-height:90px', 'Alto mínimo'],
+        'max-height': ['max-height:60px;overflow:hidden', 'Alto tope'],
+        'z-index': ['box-shadow:14px 10px 0 #fbbf24', 'Nivel superior']
+      };
+
+      if (styles[n]) return box(styles[n][0], styles[n][1]);
+      if (n.startsWith('text-decoration-')) return box(`text-decoration:underline;text-decoration-color:#fde047;text-decoration-style:${n.endsWith('style')?'dotted':'solid'};text-decoration-thickness:${n.endsWith('thickness')?'4px':'2px'}`, 'Decoración');
+      if (n.includes('break') || n === 'white-space' || n === 'overflow-wrap' || n === 'hyphens') return box('max-width:115px;overflow-wrap:anywhere', 'PalabraExtremadamenteLarga');
+      if (n.includes('origin')) return box('transform-origin:left top;transform:rotate(-10deg)', 'Punto eje');
+      if (n.includes('perspective') || n.includes('backface') || n.includes('transform-')) return box('transform:perspective(450px) rotateY(30deg)', 'Vista 3D');
+      if (n.startsWith('transition') || n === 'will-change') return box('cursor:pointer', 'Efecto listo');
+      if (n.startsWith('border-') || n.startsWith('divide-')) return box('border:3px solid #9a3412', 'División');
+      if (n.startsWith('overflow')) return box('width:115px;height:56px;overflow:hidden', 'Contenido recortado dentro de la caja');
+      if (n.startsWith('backdrop')) return box('background:#c2410c88;backdrop-filter:blur(5px)', 'Filtro trasero');
+      if (n.startsWith('mix-blend')) return box('mix-blend-mode:multiply', 'Fusión de color');
+      if (n.startsWith('margin')) return box('margin:18px;outline:2px dashed #9a3412', 'Espacio externo');
+      if (n.startsWith('padding')) return box('padding:24px', 'Espacio interno');
+      if (d.group === 'Posición y visibilidad') return n === 'display' ? box('opacity:0.3;border:2px dashed #9a3412;background:transparent;color:#9a3412', 'Oculto') : box('position:relative;top:-6px;left:6px', 'Ubicación');
+      if (d.group === 'Interacción y desplazamiento') return (n === 'object-fit' || n === 'object-position') ? box('background:linear-gradient(45deg,#d97706,#9a3412);border-radius:28px', 'Ajuste visual') : box('outline:2px dashed #d97706', 'Área de scroll');
+
+      return box('', 'Muestra SG');
+    }
+
+    const categories = ['Todas', ...new Set(DATA.map(item => item.group))];
+    let currentCat = 'Todas';
+
+    const nav = document.getElementById('nav');
+    const grid = document.getElementById('grid');
+    const modal = document.getElementById('modal');
+
+    function renderNav() {
+      nav.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.textContent = cat;
+        if (cat === currentCat) btn.className = 'active';
+        btn.onclick = () => {
+          currentCat = cat;
+          renderNav();
+          renderCards();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const filtered = currentCat === 'Todas' ? DATA : DATA.filter(item => item.group === currentCat);
+      document.getElementById('catTitle').textContent = currentCat === 'Todas' ? 'Todas las etiquetas' : currentCat;
+      document.getElementById('counter').textContent = `${filtered.length} ejemplos`;
+
+      grid.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.innerHTML = `
+          <div class="preview">${renderPreview(item)}</div>
+          <div class="body">
+            <h3>${item.cls}</h3>
+            <p>${item.name}</p>
+            <span class="badge">${item.group}</span>
+            <button class="btn-view">Ver detalle</button>
+          </div>
+        `;
+        card.querySelector('.btn-view').onclick = () => {
+          document.getElementById('mTitle').textContent = item.cls;
+          document.getElementById('mGroup').textContent = `${item.name} · ${item.group}`;
+          document.getElementById('mPreview').innerHTML = renderPreview(item);
+          modal.showModal();
+        };
+        fragment.appendChild(card);
+      });
+
+      grid.appendChild(fragment);
+    }
+
+    document.getElementById('mClose').onclick = () => modal.close();
+    modal.onclick = e => { if (e.target === modal) modal.close(); };
+    document.getElementById('themeBtn').onclick = () => document.body.classList.toggle('dark');
+
+    renderNav();
+    renderCards();
+  </script>
+</body>
+</html>
